@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Luxury Interactive Sofa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeStyler - Interior Design Solutions</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body { 
+            margin: 0; 
+            overflow-x: hidden;
+            font-family: 'Arial', sans-serif;
+            background-color: #E5E0D8;
+        }
+        
+        /* Navbar styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .navbar .nav-link {
+            font-size: 0.875rem;
+            color: white !important;
+        }
+        .navbar-brand {
+            color: white !important;
+        }
+        .btn-signup {
+            font-size: 0.875rem;
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+        .btn-signup:hover {
+            background-color: #218838;
+        }
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-outline-success {
+            color: white;
+            border-color: white;
+        }
+        .btn-outline-success:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .dropdown-menu {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dropdown-item {
+            color: white;
+        }
+        .dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* 3D Scene Container */
+        #scene-container {
+            height: 100vh;
+            position: relative;
+            background-color: #111118;
+        }
+        
+        /* Content sections */
+        #content-section {
+            min-height: 100vh;
+            background-color: #E5D2B8;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        #content-section h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        #content-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #2d3c24;
+        }
+
+        /* Design Styles Section */
+        .card {
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+        }
+        .card-body {
+            background-color: #E5D2B8;
+            color: #2d3c24;
+        }
+        
+        /* Professional Architects Section */
+        :root {
+            --card-width: 300px;
+            --card-height: 200px;
+            --card-gap: 20px;
+            --accent-color: #3498db;
+        }
+        .scroller-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+        .scroller-track {
+            display: flex;
+            overflow: hidden;
+            scroll-behavior: smooth;
+            padding: 20px 10px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffffffcc;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            z-index: 2;
+        }
+        
+        /* Products Section */
+        .sticky-filters {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #E5E0D8;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .scroll-container {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            white-space: nowrap;
+            padding: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .grid-slide {
+            display: inline-grid;
+            grid-template-columns: repeat(3, 350px);
+            grid-template-rows: repeat(2, 350px);
+            gap: 20px;
+            width: calc(3 * 350px + 2 * 20px);
+            margin-right: 60px;
+            vertical-align: top;
+        }
+        .pin-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .pin-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Contact Section */
+        .contact-card {
+            background-color: #A9B388;
+            color: #E5E0D8;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 50px;
+            text-align: center;
+            background-color: #636b2f;
+            color: rgb(245, 245, 242);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #343a40 !important;
+        }
+        
+        /* Custom Fonts */
+        .mountains-of-christmas-regular {
+            font-family: "Mountains of Christmas", serif;
+            font-weight: 400;
+            font-style: normal;
+            text-align: center;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .grid-slide {
+                grid-template-columns: repeat(2, 350px);
+                grid-template-rows: repeat(3, 350px);
+                width: calc(2 * 350px + 1 * 20px);
+            }
+        }
+        @media (max-width: 768px) {
+            .grid-slide {
+                grid-template-columns: 350px;
+                grid-template-rows: repeat(6, 350px);
+                width: 350px;
+            }
+            :root {
+                --card-width: 240px;
+                --card-height: 180px;
+            }
+        }
+        @media (max-width: 480px) {
+            :root {
+                --card-width: 200px;
+                --card-height: 160px;
+                --card-gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Transparent Fixed Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home-section">HomeStyler</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home-section">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#design-styles-section" role="button">Design Styles</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#design-styles-section">All Styles</a></li>
+                            <li><a class="dropdown-item" href="#design-styles-section">Living Room</a></li>
+                            <li><a class="dropdown-item" href="#design-styles-section">Kitchen</a></li>
+                            <li><a class="dropdown-item" href="#design-styles-section">Bedroom</a></li>
+                            <li><a class="dropdown-item" href="#design-styles-section">Bathroom</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#architects-section">Professional Architects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products-section">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact-section">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about-section">About Us</a>
+                    </li>
+                </ul>
+                <form class="d-flex ms-2" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+                <button class="btn btn-signup ms-3" type="button"><a href="signin.html" style="color: white; text-decoration: none;">Login</a></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3D Scene Container -->
+    <div id="scene-container">
+        <!-- Sofa Interaction UI -->
+        <div id="ui">Click and drag cushions | Scroll to zoom | Right-click to rotate</div>
+        <div id="color-picker">
+            <div class="color-option" style="background-color: #5e2c3e;" data-color="#5e2c3e" data-roughness="0.3"></div>
+            <div class="color-option" style="background-color: #2c3e5e;" data-color="#2c3e5e" data-roughness="0.3"></div>
+            <div class="color-option" style="background-color: #3e5e2c;" data-color="#3e5e2c" data-roughness="0.3"></div>
+            <div class="color-option" style="background-color: #333333;" data-color="#333333" data-roughness="0.5"></div>
+            <div class="color-option" style="background-color: #8b4513;" data-color="#8b4513" data-roughness="0.4"></div>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <div id="home-section">
+        <div id="content-section">
+            <h1 class="mountains-of-christmas-regular" style="color: #809671;">Welcome to HomeStyler!</h1>
+            <p style="color: #2d3c24;">HomeStyler is where your dreams come true of building a house of your choice, your aesthetic and that matches your vibe! But it is just not that, you get to work with world's top class architectural engineers!.</p>
+        </div>
+    </div>
+
+    <!-- Design Styles Section -->
+    <div id="design-styles-section" class="container mt-5">
+        <h1 class="mountains-of-christmas-regular">Design Styles</h1>
+        <br>
+        <!-- Top Recommendation -->
+        <div class="container mt-4" style="background-color: #E5E0D8;"> 
+            <div class="d-flex align-items-center justify-content-between">
+                <span>Top Recommended:</span>
+                <div class="d-flex">
+                    <button class="btn btn-sm btn-outline-secondary">All</button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">Living Room</button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">Kitchen</button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">Bedroom</button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">Bathroom</button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">Contemporary Styles</button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">Elegant Look Styles</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pinterest-like Grid -->
+        <div class="container mt-5">
+            <div class="row">
+                <!-- Image Cards -->
+                <div class="col-md-4 mb-4" id="card1">
+                    <div class="card">
+                        <img src="livingroom_1.jpg" class="card-img-top" alt="Trendy living room">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Trendy living room</h5>
+                            <p class="card-text text-center">Foggy Forest, Nature Landscape Wall, Home Decoration and coziness.</p>
+                            <div class="d-flex justify-content-between">
+                                <span>57 Likes</span>
+                                <span>#BeautyOfAutumn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More cards would go here following the same pattern -->
+                <!-- I've included one example, the rest would follow the same structure -->
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Carousel -->
+    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="carousel_1.jpg" class="d-block w-100" alt="Design showcase 1" height="500">
+            </div>
+            <div class="carousel-item">
+                <img src="carousel_2.jpg" class="d-block w-100" alt="Design showcase 2" height="500">
+            </div>
+            <div class="carousel-item">
+                <img src="carousel_3.jpg" class="d-block w-100" alt="Design showcase 3" height="500">
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Architects Section -->
+    <div id="architects-section" class="container mt-5">
+        <h1 class="mountains-of-christmas-regular">Professional Architects</h1>
+        <div class="scroller-wrapper">
+            <button class="nav-btn" id="scrollPrev"><i class="fas fa-chevron-left"></i></button>
+            <div class="scroller-track" id="itemScroller"></div>
+            <button class="nav-btn" id="scrollNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div id="products-section" class="container mt-5">
+        <h1 class="mountains-of-christmas-regular">Products</h1>
+        <br>
+        <!-- Sticky Filter Bar -->
+        <div class="sticky-filters">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="btn-group flex-wrap" role="group" aria-label="Filter Buttons">
+                        <button type="button" class="btn btn-sm btn-outline-secondary active filter-btn" data-filter="all">All</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="living room">Living room</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="kitchen">Kitchen</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="lighting">Lighting</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="decor">Decor</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="bathroom">Bathroom</button>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <div class="input-group" style="width: 200px;">
+                            <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="Search..." aria-label="Search">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="searchBtn">🔍</button>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+                                <!-- Categories would go here -->
+                            </ul>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Sort
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                                <li><a class="dropdown-item sort-option" href="#" data-sort="default">Default</a></li>
+                                <li><a class="dropdown-item sort-option" href="#" data-sort="name-asc">Name A-Z</a></li>
+                                <li><a class="dropdown-item sort-option" href="#" data-sort="name-desc">Name Z-A</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Scrollable Grid -->
+        <div class="scroll-container" id="scrollContainer">
+            <!-- Slides will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Contact Us Section -->
+    <div id="contact-section" class="container mt-5">
+        <h1 class="mountains-of-christmas-regular">Contact Us</h1>
+        <br>
+        <div class="row g-4">
+            <!-- Contact Form -->
+            <div class="col-md-6">
+                <div class="contact-card p-4">
+                    <h4 class="mb-3 fs-2">Send us a message</h4>
+                    <form action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="338e4172-7350-42dc-93e5-e6513c9fa5ad">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="4" placeholder="Your message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="col-md-6">
+                <div class="contact-card p-5 text-center">
+                    <h4 class="mb-2 fs-2">Our Location</h4>
+                    <div class="gif-container mb-3" style="display: flex; justify-content: center;">
+                        <img src="https://www.stern.co/wp-content/uploads/2021/10/qr-code-1024x1024.png" alt="QR code Icon" style="width: 150px; height: auto; animation: bounce 2s infinite;">
+                    </div>
+                    <p><strong>HomeStyler</strong></p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Shahrah Noor Jahan, Karachi, Pakistan</p>
+                    <p><i class="fas fa-phone me-2"></i> <strong>Phone:</strong> +01878-698680</p>
+                    <p><i class="fas fa-envelope me-2"></i> <strong>Email:</strong> hello@homestyler.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Embedded Map -->
+        <div id="map" class="mt-5 mb-5">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509485!2d144.9556519153195!3d-37.81732797975133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0x5045675218ce7e33!2s123%20Music%20Lane!5e0!3m2!1sen!2sus!4v1696344314563!5m2!1sen!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="panel-container">
+        <strong>How satisfied are you with our <br> customer support performance?</strong>
+        <div class="ratings-container">
+            <div class="rating">
+                <img src="unhappy.png" alt="Unhappy">
+                <small>Unhappy</small>
+            </div>
+            <div class="rating">
+                <img src="neutral.png" alt="Neutral">
+                <small>Neutral</small>
+            </div>
+            <div class="rating active">
+                <img src="satisfied.png" alt="Satisfied">
+                <small>Satisfied</small>
+            </div>
+        </div>
+        <button class="btn" id="send">Send Review</button>
+    </div>
+
+    <!-- About Us Section -->
+    <div id="about-section">
+        <div class="about-section">
+            <h1>About Us</h1>
+            <p>Home Styler transforms houses into dream homes. We specialize in modern design,<br>
+            functional layouts, and stylish décor that reflect your personality and lifestyle. <br>
+            Our expert team uses advanced tools, including 3D visualization, <br>
+            to give you a realistic preview before any work begins—ensuring every detail matches your vision. <br>
+            Whether you're designing a new space or giving your current home a fresh makeover, <br>
+            Home Styler is your trusted partner every step of the way. <br></p>
+            <h4>Our Mission</h4>
+            <p>To create spaces that are stylish, comfortable, and truly feel like home</p>
+        </div>
+
+        <h2 class="text-center mt-4">Our Team</h2>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <img src="fatimaaa.jpg" alt="Fatima" style="width:100%">
+                    <div class="container">
+                        <h2>Fatima</h2>
+                        <p>fatima.furqan321@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <!-- More team members would go here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-4 pb-2">
+        <div class="container">
+            <div class="row">
+                <!-- Quick Links -->
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home-section" class="text-white-50">Home</a></li>
+                        <li><a href="#design-styles-section" class="text-white-50">Design Styles</a></li>
+                        <li><a href="#products-section" class="text-white-50">Products</a></li>
+                        <li><a href="#contact-section" class="text-white-50">Contact</a></li>
+                        <li><a href="#about-section" class="text-white-50">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="col-md-4 mb-3">
+                    <h5>Contact Us</h5>
+                    <address>
+                        <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> 123 Design Street, Creative City</p>
+                        <p class="mb-1"><i class="fas fa-phone me-2"></i> (123) 456-7890</p>
+                        <p class="mb-1"><i class="fas fa-envelope me-2"></i> info@homestyler.com</p>
+                    </address>
+                </div>
+                
+                <!-- Social Media -->
+                <div class="col-md-4 mb-3">
+                    <h5>Follow Us</h5>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div class="mt-3">
+                        <h6>Subscribe to our newsletter</h6>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-outline-light" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="row pt-3 border-top">
+                <div class="col-12 text-center">
+                    <p class="small mb-0">&copy; 2023 HomeStyler. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+      
+      
+      
+    <script src="feedback.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/geometries/RoundedBoxGeometry.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+    <script>
+          document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sortOptions = document.querySelectorAll('.sort-option');
+    const categoryOptions = document.querySelectorAll('.category-option');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const scrollContainer = document.getElementById('scrollContainer');
+    
+    // Product data with proper names and descriptions
+    const products = [
+      // Sofas and Couches
+      { category: "living room", subcategory: "sofas and couches", name: "Modern Sofa", desc: "Contemporary fabric sofa with clean lines", img: "sofas&couches_1.jpg" },
+      { category: "living room", subcategory: "sofas and couches", name: "Sectional Couch", desc: "Modular design for flexible arrangement", img: "sofas&couches_2.jpg" },
+      { category: "living room", subcategory: "sofas and couches", name: "Leather Loveseat", desc: "Premium leather with reclining feature", img: "sofas&couches_3.jpg" },
+      
+      // Chairs and Recliners
+      { category: "living room", subcategory: "chairs and recliners", name: "Accent Chair", desc: "Modern chair with wooden legs", img: "chairs&recliners_1.jpg" },
+      { category: "living room", subcategory: "chairs and recliners", name: "Recliner Chair", desc: "Comfortable reclining lounge chair", img: "chairs&recliners_2.jpg" },
+      
+      // Tables
+      { category: "living room", subcategory: "tables", name: "Coffee Table", desc: "Minimalist wooden coffee table", img: "chairs&recliners_3.jpg" },
+      { category: "living room", subcategory: "tables", name: "Side Table", desc: "Compact table with storage", img: "chairs&recliners_4.jpg" },
+      { category: "living room", subcategory: "tables", name: "Dining Table", desc: "Modern extendable dining table", img: "Tabls_1.jpg" },
+      { category: "living room", subcategory: "tables", name: "Console Table", desc: "Sleek entryway table", img: "Tabls_2.jpg" },
+      { category: "living room", subcategory: "tables", name: "Nesting Tables", desc: "Space-saving set of tables", img: "Tabls_3.jpg" },
+      { category: "living room", subcategory: "tables", name: "Bedside Table", desc: "Modern nightstand with drawer", img: "Tabls_4.jpg" },
+      
+      // Beds and Mattresses
+      { category: "living room", subcategory: "beds and mattresses", name: "Platform Bed", desc: "Low-profile modern bed frame", img: "beds&mattresses_1.jpg" },
+      { category: "living room", subcategory: "beds and mattresses", name: "Upholstered Bed", desc: "Luxurious fabric headboard", img: "beds&mattresses_2.jpg" },
+      { category: "living room", subcategory: "beds and mattresses", name: "Storage Bed", desc: "Bed with built-in drawers", img: "beds&mattresses_3.jpg" },
+      { category: "living room", subcategory: "beds and mattresses", name: "Canopy Bed", desc: "Elegant four-poster design", img: "beds&mattresses_4.jpg" },
+      
+      // Storage
+      { category: "living room", subcategory: "storage", name: "Bookshelf", desc: "Modern open shelving unit", img: "Storage_1.jpg" },
+      { category: "living room", subcategory: "storage", name: "TV Stand", desc: "Media console with storage", img: "Storage_2.jpg" },
+      
+      // Kitchen - Cabinets and Panetries
+      { category: "kitchen", subcategory: "cabinets and panetries", name: "Kitchen Cabinets", desc: "Modern shaker-style cabinets", img: "cabinets&panetries_1.jpg"},
+      { category: "kitchen", subcategory: "cabinets and panetries", name: "Pantry Storage", desc: "Organized food storage solution", img: "cabinets&panetries_2.jpg"},
+      { category: "kitchen", subcategory: "cabinets and panetries", name: "Open Shelving", desc: "Minimalist kitchen shelves", img: "cabinets&panetries_3.jpg"},
+      
+      // Counter tops
+      { category: "kitchen", subcategory: "counter tops", name: "Quartz Countertop", desc: "Durable stone surface", img: "countertops_1.jpg"},
+      { category: "kitchen", subcategory: "counter tops", name: "Marble Countertop", desc: "Luxury natural stone", img: "countertops_3.jpg"},
+      { category: "kitchen", subcategory: "counter tops", name: "Butcher Block", desc: "Warm wooden counter", img: "countertops_4.jpg"},
+      
+      // Sinks and Faucets
+      { category: "kitchen", subcategory: "sinks and faucets", name: "Farmhouse Sink", desc: "Deep basin with apron front", img: "sinks&faucets_1.jpg"},
+      { category: "kitchen", subcategory: "sinks and faucets", name: "Stainless Sink", desc: "Professional-style kitchen sink", img: "sinks&faucets_2.jpg"},
+      { category: "kitchen", subcategory: "sinks and faucets", name: "Pull-down Faucet", desc: "Modern kitchen faucet", img: "sinks&faucets_3.jpg"},
+      { category: "kitchen", subcategory: "sinks and faucets", name: "Bridge Faucet", desc: "Classic two-handle design", img: "sinks&faucets_4.jpg"},
+      
+      // Kitchen Islands and Carts
+      { category: "kitchen", subcategory: "kitchen islands and carts", name: "Kitchen Island", desc: "Mobile prep station", img: "kitchenIslands&carts_1.jpg"},
+      { category: "kitchen", subcategory: "kitchen islands and carts", name: "Butcher Block Cart", desc: "Portable work surface", img: "kitchenIslands&carts_2.jpg"},
+      { category: "kitchen", subcategory: "kitchen islands and carts", name: "Bar Cart", desc: "Entertaining serving station", img: "kitchenIslands&carts_3.jpg"},
+      { category: "kitchen", subcategory: "kitchen islands and carts", name: "Prep Island", desc: "Additional counter space", img: "kitchenIslands&carts_4.jpg"},
+      { category: "kitchen", subcategory: "kitchen islands and carts", name: "Breakfast Bar", desc: "Casual dining space", img: "kitchenIslands&carts_5.jpg"},
+      
+      // Backsplashes
+      { category: "kitchen", subcategory: "backsplashes", name: "Subway Tile Backsplash", desc: "Classic kitchen tile", img: "backsplashes_1.jpg"},
+      { category: "kitchen", subcategory: "backsplashes", name: "Mosaic Backsplash", desc: "Decorative tile pattern", img: "backsplashes_2.jpg"},
+
+      // Lighting - Ceiling Lights
+      { category: "lighting", subcategory: "ceiling lights", name: "Chandelier", desc: "Modern ceiling light fixture", img: "ceilinglights1.jpg"},
+      { category: "lighting", subcategory: "ceiling lights", name: "Flush Mount", desc: "Low-profile ceiling light", img: "ceilinglights2.jpg"},
+      { category: "lighting", subcategory: "ceiling lights", name: "Pendant Light", desc: "Hanging decorative light", img: "ceilinglights3.jpg"},
+      { category: "lighting", subcategory: "ceiling lights", name: "Track Lighting", desc: "Adjustable directional lights", img: "ceilinglights4.jpg"},
+      
+      // Wall Lights
+      { category: "lighting", subcategory: "wall lights", name: "Wall Sconce", desc: "Decorative wall lighting", img: "walllights1.jpg"},
+      { category: "lighting", subcategory: "wall lights", name: "Picture Light", desc: "Art illumination", img: "walllights2.jpg"},
+      { category: "lighting", subcategory: "wall lights", name: "Bath Sconce", desc: "Vanity lighting", img: "walllights3.jpg"},
+      
+      // Floor Lamps
+      { category: "lighting", subcategory: "floor lamps", name: "Arc Floor Lamp", desc: "Modern reading light", img: "floorlights1.jpg"},
+      { category: "lighting", subcategory: "floor lamps", name: "Torchiere Lamp", desc: "Upward lighting", img: "floorlights2.jpg"},
+      { category: "lighting", subcategory: "floor lamps", name: "Tripod Lamp", desc: "Industrial design floor lamp", img: "floorlights3.jpg"},
+      
+      // Table Lamps
+      { category: "lighting", subcategory: "table lamps", name: "Desk Lamp", desc: "Adjustable task lighting", img: "tablelamps1.jpg"},
+      { category: "lighting", subcategory: "table lamps", name: "Glass Table Lamp", desc: "Elegant bedside light", img: "tablelamps2.jpg"},
+      { category: "lighting", subcategory: "table lamps", name: "Ceramic Lamp", desc: "Decorative accent light", img: "tablelamps3.jpg"},
+      
+      // Outdoor Lighting
+      { category: "lighting", subcategory: "outdoor lightening", name: "Path Lights", desc: "Outdoor landscape lighting", img: "outdoorlightening1.jpg"},
+      { category: "lighting", subcategory: "outdoor lightening", name: "String Lights", desc: "Decorative outdoor lighting", img: "outdoorlightening2.jpg"},
+
+      // Decor - Rugs and Carpets
+      { category: "decor", subcategory: "rugs and carpets", name: "Area Rug", desc: "Soft woven accent rug", img: "rugs&carpets1.jpg"},
+      { category: "decor", subcategory: "rugs and carpets", name: "Geometric Rug", desc: "Modern patterned floor covering", img: "rugs&carpets2.jpg"},
+      { category: "decor", subcategory: "rugs and carpets", name: "Shag Rug", desc: "Plush comfortable carpet", img: "rugs&carpets3.jpg"},
+      
+      // Wall Art and Mirrors
+      { category: "decor", subcategory: "wall art and mirrors", name: "Gallery Wall", desc: "Curated art collection", img: "wallart&mirrors1.jpg"},
+      
+      // Cushions and Throws
+      { category: "decor", subcategory: "cushions and throws", name: "Throw Pillow", desc: "Decorative accent cushion", img: "cusions&throws1.jpg"},
+      { category: "decor", subcategory: "cushions and throws", name: "Knitted Throw", desc: "Cozy decorative blanket", img: "cusions&throws2.jpg"},
+      { category: "decor", subcategory: "cushions and throws", name: "Velvet Pillow", desc: "Luxurious textured cushion", img: "cusions&throws3.jpg"},
+      { category: "decor", subcategory: "cushions and throws", name: "Faux Fur Throw", desc: "Soft decorative blanket", img: "cusions&throws4.jpg"},
+      
+      // Vases and Plant Pots
+      { category: "decor", subcategory: "vases and plant pots", name: "Ceramic Vase", desc: "Modern decorative vessel", img: "vases&plantpots1.jpg"},
+      { category: "decor", subcategory: "vases and plant pots", name: "Terra Cotta Pot", desc: "Classic plant container", img: "vases&plantpots2.jpg"},
+      { category: "decor", subcategory: "vases and plant pots", name: "Glass Vase", desc: "Elegant floral display", img: "vases&plantpots3.jpg"},
+
+      // Bathroom - Vanities and Cabinets
+      { category: "bathroom", subcategory: "vanities and cabinets", name: "Double Vanity", desc: "His and hers bathroom sink", img: "vanities&cabinets1.jpg"},
+      { category: "bathroom", subcategory: "vanities and cabinets", name: "Floating Vanity", desc: "Wall-mounted bathroom storage", img: "vanities&cabinets2.jpg"},
+      { category: "bathroom", subcategory: "vanities and cabinets", name: "Medicine Cabinet", desc: "Mirrored storage cabinet", img: "vanities&cabinets3.jpg"},
+      { category: "bathroom", subcategory: "vanities and cabinets", name: "Linen Cabinet", desc: "Bathroom storage solution", img: "vanities&cabinets4.jpg"},
+      
+      // Showers and Bathtubs
+      { category: "bathroom", subcategory: "showers and bathtubs", name: "Freestanding Tub", desc: "Modern soaking bathtub", img: "showers&bathtubs1.jpg"},
+      { category: "bathroom", subcategory: "showers and bathtubs", name: "Walk-in Shower", desc: "Spa-like shower enclosure", img: "showers&bathtubs2.jpg"},
+      { category: "bathroom", subcategory: "showers and bathtubs", name: "Clawfoot Tub", desc: "Vintage-style bathtub", img: "showers&bathtubs3.jpg"},
+      { category: "bathroom", subcategory: "showers and bathtubs", name: "Steam Shower", desc: "Luxury shower system", img: "showers&bathtubs4.jpg"},
+      { category: "bathroom", subcategory: "showers and bathtubs", name: "Whirlpool Tub", desc: "Massage bathtub", img: "showers&bathtubs5.jpg"},
+      
+      // Toilets and Bidets
+      { category: "bathroom", subcategory: "toilets and bidets", name: "Wall-hung Toilet", desc: "Modern space-saving design", img: "toilets&bidets1.jpg"},
+      { category: "bathroom", subcategory: "toilets and bidets", name: "Bidet Toilet", desc: "Advanced hygiene system", img: "toilets&bidets2.jpg"},
+      
+      // Bathroom Sinks
+      { category: "bathroom", subcategory: "bathroom sinks", name: "Vessel Sink", desc: "Above-counter bathroom basin", img: "bathroomsinks1.jpg"},
+      { category: "bathroom", subcategory: "bathroom sinks", name: "Undermount Sink", desc: "Seamless countertop sink", img: "bathroomsinks2.jpg"},
+      
+      // Mirrors and Medicine Cabinets
+      { category: "bathroom", subcategory: "mirrors and medicine cabinets", name: "Round Mirror", desc: "Modern bathroom mirror", img: "mirrors&medicinecabinets1.jpg"},
+      { category: "bathroom", subcategory: "mirrors and medicine cabinets", name: "LED Mirror", desc: "Illuminated bathroom mirror", img: "mirrors&medicinecabinets2.jpg"},
+      { category: "bathroom", subcategory: "mirrors and medicine cabinets", name: "Medicine Cabinet", desc: "Mirrored storage with lights", img: "mirrors&medicinecabinets3.jpg"},
+      { category: "bathroom", subcategory: "mirrors and medicine cabinets", name: "Vanity Mirror", desc: "Bathroom makeup mirror", img: "mirrors&medicinecabinets4.jpg"}
+    ];
+    
+    // Current filtered and sorted products
+    let currentProducts = [...products];
+    let currentCategoryFilter = 'all';
+    let currentSubcategoryFilter = 'all';
+    
+    // Initialize the grid
+    renderGrid();
+    
+    // Filter functionality (main categories)
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        filterButtons.forEach(btn => btn.classList.remove('active', 'filter-active'));
+        this.classList.add('active', 'filter-active');
+        currentCategoryFilter = this.dataset.filter;
+        currentSubcategoryFilter = 'all'; // Reset subcategory filter
+        filterProducts();
+      });
+    });
+    
+    // Subcategory filter functionality
+    categoryOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        currentSubcategoryFilter = this.dataset.category;
+        filterProducts();
+      });
+    });
+    
+    // Sort functionality
+    sortOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        sortProducts(this.dataset.sort);
+      });
+    });
+    
+    // Search functionality
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') performSearch();
+    });
+    
+    function filterProducts() {
+      currentProducts = products.filter(product => {
+        const matchesCategory = currentCategoryFilter === 'all' || product.category === currentCategoryFilter;
+        const matchesSubcategory = currentSubcategoryFilter === 'all' || product.subcategory === currentSubcategoryFilter;
+        return matchesCategory && matchesSubcategory;
+      });
+      renderGrid();
+    }
+    
+    function sortProducts(sortType) {
+      currentProducts.sort((a, b) => {
+        const nameA = a.name.toLowerCase();
+        const nameB = b.name.toLowerCase();
+        
+        switch(sortType) {
+          case 'name-asc': return nameA.localeCompare(nameB);
+          case 'name-desc': return nameB.localeCompare(nameA);
+          default: return 0; // Maintain original order
+        }
+      });
+      renderGrid();
+    }
+    
+    function performSearch() {
+      const searchTerm = searchInput.value.toLowerCase();
+      
+      if (!searchTerm) {
+        filterProducts();
+        return;
+      }
+      
+      currentProducts = products.filter(product => 
+        product.name.toLowerCase().includes(searchTerm) || 
+        product.desc.toLowerCase().includes(searchTerm)
+      );
+      renderGrid();
+    }
+    
+    function renderGrid() {
+      scrollContainer.innerHTML = '';
+      
+      // Only create slides if there are products to show
+      if (currentProducts.length === 0) {
+        const emptyMessage = document.createElement('div');
+        emptyMessage.className = 'text-center py-5';
+        emptyMessage.textContent = 'No products found matching your criteria';
+        scrollContainer.appendChild(emptyMessage);
+        return;
+      }
+      
+      // Create slides with 6 items each (2 rows × 3 columns)
+      for (let i = 0; i < currentProducts.length; i += 6) {
+        const slide = document.createElement('div');
+        slide.className = 'grid-slide';
+        
+        // Calculate how many items to add to this slide (max 6)
+        const itemsToAdd = Math.min(6, currentProducts.length - i);
+        
+        // Add products to this slide
+        for (let j = 0; j < itemsToAdd; j++) {
+          const product = currentProducts[i + j];
+          slide.appendChild(createProductCard(product));
+        }
+        
+        // Only add the slide if it has products
+        if (slide.children.length > 0) {
+          scrollContainer.appendChild(slide);
+        }
+      }
+    }
+    
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'pin-card';
+      card.dataset.category = product.category;
+      card.dataset.subcategory = product.subcategory;
+      card.dataset.name = product.name;
+      
+      card.innerHTML = `
+        <div class="pin-card-img-container">
+          <img src="${product.img}" alt="${product.name}">
+        </div>
+        <div class="pin-card-body">
+          <div class="pin-card-title">${product.name}</div>
+          <div class="pin-card-text">${product.desc}</div>
+        </div>
+      `;
+      
+      return card;
+    }
+  });
+        // SCENE SETUP - Instant load
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x111118);
+        
+        // RENDERER
+        const renderer = new THREE.WebGLRenderer({ 
+            antialias: true,
+            powerPreference: "high-performance"
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        document.getElementById('scene-container').appendChild(renderer.domElement);
+        
+        // CAMERA
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(2, 1.5, 3);
+        
+        // CONTROLS
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.minDistance = 2;
+        controls.maxDistance = 8;
+        controls.maxPolarAngle = Math.PI * 0.5;
+        
+        // LIGHTS
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        directionalLight.position.set(3, 5, 2);
+        directionalLight.castShadow = true;
+        directionalLight.shadow.mapSize.width = 2048;
+        directionalLight.shadow.mapSize.height = 2048;
+        directionalLight.shadow.normalBias = 0.05;
+        scene.add(directionalLight);
+        
+        const rimLight = new THREE.DirectionalLight(0xfff0e6, 0.8);
+        rimLight.position.set(-3, 2, -2);
+        scene.add(rimLight);
+        
+        // MATERIALS - Using solid colors instead of textures for instant load
+        let velvetMaterial = new THREE.MeshStandardMaterial({
+            color: 0x5e2c3e,
+            roughness: 0.3,
+            metalness: 0.1
+        });
+        
+        const leatherMaterial = new THREE.MeshStandardMaterial({
+            color: 0x333333,
+            roughness: 0.5,
+            metalness: 0.3
+        });
+        
+        const metalMaterial = new THREE.MeshStandardMaterial({
+            color: 0xaaaaaa,
+            roughness: 0.2,
+            metalness: 1.0
+        });
+        
+        // SOFA CONSTRUCTION
+        let sofa;
+        let cushions = [];
+        let pillows = [];
+        
+        function createSofa() {
+            sofa = new THREE.Group();
+            
+            // FRAME
+            const frameGeometry = new THREE.BoxGeometry(2.8, 0.8, 0.8);
+            const frame = new THREE.Mesh(frameGeometry, leatherMaterial);
+            frame.position.y = 0.4;
+            frame.castShadow = true;
+            frame.receiveShadow = true;
+            sofa.add(frame);
+            
+            // BACKREST
+            const backrestGeometry = new THREE.BoxGeometry(2.8, 1.2, 0.2);
+            const backrest = new THREE.Mesh(backrestGeometry, leatherMaterial);
+            backrest.position.set(0, 1.1, -0.5);
+            backrest.castShadow = true;
+            backrest.receiveShadow = true;
+            sofa.add(backrest);
+            
+            // ARMRESTS
+            const armrestGeometry = new THREE.BoxGeometry(0.3, 0.6, 0.8);
+            const armrestLeft = new THREE.Mesh(armrestGeometry, leatherMaterial);
+            armrestLeft.position.set(-1.55, 0.7, 0);
+            armrestLeft.castShadow = true;
+            armrestLeft.receiveShadow = true;
+            sofa.add(armrestLeft);
+            
+            const armrestRight = new THREE.Mesh(armrestGeometry, leatherMaterial);
+            armrestRight.position.set(1.55, 0.7, 0);
+            armrestRight.castShadow = true;
+            armrestRight.receiveShadow = true;
+            sofa.add(armrestRight);
+            
+            // LEGS
+            const legGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.15, 16);
+            const legPositions = [
+                [-1.3, 0.075, 0.35],
+                [1.3, 0.075, 0.35],
+                [-1.3, 0.075, -0.35],
+                [1.3, 0.075, -0.35]
+            ];
+            
+            legPositions.forEach(pos => {
+                const leg = new THREE.Mesh(legGeometry, metalMaterial);
+                leg.position.set(pos[0], pos[1], pos[2]);
+                leg.rotation.x = Math.PI / 2;
+                leg.castShadow = true;
+                sofa.add(leg);
+            });
+            
+            // CUSHIONS
+            const seatCushion = createRoundedBox(2.6, 0.25, 0.7, 0.1, velvetMaterial);
+            seatCushion.position.set(0, 0.8, 0.1);
+            seatCushion.castShadow = true;
+            seatCushion.receiveShadow = true;
+            seatCushion.userData = { type: 'cushion', originalY: 0.8 };
+            sofa.add(seatCushion);
+            cushions.push(seatCushion);
+            
+            const backCushion = createRoundedBox(2.6, 0.8, 0.15, 0.1, velvetMaterial);
+            backCushion.position.set(0, 1.3, -0.4);
+            backCushion.castShadow = true;
+            backCushion.receiveShadow = true;
+            backCushion.userData = { type: 'cushion', originalY: 1.3 };
+            sofa.add(backCushion);
+            cushions.push(backCushion);
+            
+            // DECORATIVE PILLOWS
+            const pillowGeometry = new THREE.BoxGeometry(0.6, 0.5, 0.6);
+            const pillow1 = new THREE.Mesh(pillowGeometry, velvetMaterial);
+            pillow1.position.set(0.5, 1.0, 0.2);
+            pillow1.rotation.y = Math.PI / 4;
+            pillow1.castShadow = true;
+            pillow1.receiveShadow = true;
+            pillow1.userData = { type: 'pillow', originalPos: pillow1.position.clone() };
+            sofa.add(pillow1);
+            pillows.push(pillow1);
+            
+            const pillow2 = new THREE.Mesh(pillowGeometry, velvetMaterial);
+            pillow2.position.set(-0.5, 1.0, 0.2);
+            pillow2.rotation.y = -Math.PI / 4;
+            pillow2.castShadow = true;
+            pillow2.receiveShadow = true;
+            pillow2.userData = { type: 'pillow', originalPos: pillow2.position.clone() };
+            sofa.add(pillow2);
+            pillows.push(pillow2);
+            
+            return sofa;
+        }
+        
+        // HELPER FUNCTION FOR ROUNDED BOXES
+        function createRoundedBox(width, height, depth, radius, material) {
+            const segments = 8;
+            const geometry = new THREE.RoundedBoxGeometry(width, height, depth, segments, radius);
+            return new THREE.Mesh(geometry, material);
+        }
+        
+        // ENVIRONMENT
+        function createEnvironment() {
+            // FLOOR
+            const floorGeometry = new THREE.PlaneGeometry(10, 10);
+            const floorMaterial = new THREE.MeshStandardMaterial({
+                color: 0x222222,
+                roughness: 0.8,
+                metalness: 0.1
+            });
+            const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+            
+            // WALLS
+            const wallGeometry = new THREE.PlaneGeometry(10, 5);
+            const wallMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                side: THREE.DoubleSide
+            });
+            
+            const backWall = new THREE.Mesh(wallGeometry, wallMaterial);
+            backWall.position.z = -5;
+            backWall.receiveShadow = true;
+            scene.add(backWall);
+            
+            const leftWall = new THREE.Mesh(wallGeometry, wallMaterial);
+            leftWall.position.x = -5;
+            leftWall.rotation.y = Math.PI / 2;
+            leftWall.receiveShadow = true;
+            scene.add(leftWall);
+            
+            // DECORATIVE ELEMENTS
+            const rugGeometry = new THREE.CircleGeometry(1.5, 32);
+            const rugMaterial = new THREE.MeshStandardMaterial({
+                color: 0x3a2a2a,
+                roughness: 0.9
+            });
+            const rug = new THREE.Mesh(rugGeometry, rugMaterial);
+            rug.rotation.x = -Math.PI / 2;
+            rug.position.y = 0.01;
+            rug.position.z = 1;
+            scene.add(rug);
+        }
+        
+        // INTERACTION SYSTEM
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let activeObject = null;
+        let originalPosition = null;
+        
+        function onPointerDown(event) {
+            if (event.button !== 0) return; // Only left click
+            
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(scene.children, true);
+            
+            if (intersects.length > 0) {
+                let object = intersects[0].object;
+                
+                // Find interactive object in hierarchy
+                while (object.parent && !object.userData.type) {
+                    object = object.parent;
+                }
+                
+                if (object.userData.type === 'cushion' || object.userData.type === 'pillow') {
+                    activeObject = object;
+                    originalPosition = object.position.clone();
+                    controls.enabled = false;
+                    
+                    // Add hover effect
+                    gsap.to(object.scale, {
+                        x: 1.05,
+                        y: 1.05,
+                        z: 1.05,
+                        duration: 0.3
+                    });
+                }
+            }
+        }
+        
+        function onPointerMove(event) {
+            if (!activeObject) return;
+            
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            
+            raycaster.setFromCamera(mouse, camera);
+            const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+            const intersection = new THREE.Vector3();
+            raycaster.ray.intersectPlane(plane, intersection);
+            
+            // Move the object
+            activeObject.position.x = intersection.x;
+            activeObject.position.z = intersection.z;
+            
+            // Add bounce effect
+            const time = Date.now() * 0.005;
+            activeObject.position.y = originalPosition.y + Math.sin(time) * 0.03;
+        }
+        
+        function onPointerUp() {
+            if (!activeObject) return;
+            
+            // Return animation
+            gsap.to(activeObject.scale, {
+                x: 1,
+                y: 1,
+                z: 1,
+                duration: 0.3
+            });
+            
+            if (activeObject.userData.type === 'cushion') {
+                gsap.to(activeObject.position, {
+                    y: activeObject.userData.originalY,
+                    duration: 0.8,
+                    ease: "elastic.out(1, 0.5)"
+                });
+            } else if (activeObject.userData.type === 'pillow') {
+                gsap.to(activeObject.position, {
+                    x: activeObject.userData.originalPos.x,
+                    y: activeObject.userData.originalPos.y,
+                    z: activeObject.userData.originalPos.z,
+                    duration: 1.2,
+                    ease: "elastic.out(1, 0.3)"
+                });
+            }
+            
+            activeObject = null;
+            controls.enabled = true;
+        }
+        
+        // COLOR PICKER FUNCTIONALITY
+        function setupColorPicker() {
+            const colorOptions = document.querySelectorAll('.color-option');
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const color = new THREE.Color(this.dataset.color);
+                    const roughness = parseFloat(this.dataset.roughness);
+                    
+                    // Update velvet material
+                    velvetMaterial.color = color;
+                    velvetMaterial.roughness = roughness;
+                    velvetMaterial.needsUpdate = true;
+                    
+                    // Update all cushions and pillows
+                    cushions.forEach(cushion => {
+                        cushion.material = velvetMaterial;
+                    });
+                    
+                    pillows.forEach(pillow => {
+                        pillow.material = velvetMaterial;
+                    });
+                    
+                    // Animate the selection
+                    gsap.to(this, {
+                        scale: 1.2,
+                        duration: 0.2,
+                        yoyo: true,
+                        repeat: 1
+                    });
+                });
+            });
+        }
+        
+        // EVENT LISTENERS
+        window.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        
+        // WINDOW RESIZE
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // CREATE SCENE
+        createEnvironment();
+        scene.add(createSofa());
+        
+        // SETUP COLOR PICKER
+        setupColorPicker();
+        
+        // ANIMATION LOOP
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+
+            document.addEventListener('DOMContentLoaded', function () {
+      const itemData = [
+        {
+          title: 'Gensler',
+          subtitle: 'Architectural Engineer',
+          imageUrl: 'https://tse2.mm.bing.net/th/id/OIP.lT52vb2AbrvxEN_JnK4QHgHaE8?r=0&cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3',
+          description: 'Arthur Gensler was the founder of Gensler, one of the largest architecture firms globally. His work has shaped corporate and interior architecture.'
+        },
+        {
+          title: 'Hanif Kara',
+          subtitle: 'Architectural Engineer',
+          imageUrl: 'https://news.harvard.edu/wp-content/uploads/2022/01/Hanif-Kara-reduced-July-2021-01.jpg',
+          description: 'Hanif Kara is a design director and structural engineer known for integrating architecture and engineering in innovative ways.'
+        },
+        {
+          title: 'Nabih Youssef',
+          subtitle: 'Architectural Engineer',
+          imageUrl: 'https://nyase.com/wp-content/uploads/2024/03/Image-1-1232x1385.jpeg',
+          description: 'Nabih Youssef is a leader in seismic engineering and retrofitting, ensuring buildings stand strong in earthquakes.'
+        },
+        {
+          title: 'Ove Arup',
+          subtitle: 'Architectural Engineer',
+          imageUrl: 'https://i.pinimg.com/originals/c6/d6/7b/c6d67b2ae839379894d45a647a102e62.jpg',
+          description: 'Ove Arup was a pioneering engineer and the founder of Arup Group. He was involved in the structural design of the Sydney Opera House.'
+        },
+        {
+          title: 'Fazlur Rahman Khan',
+          subtitle: 'Architectural Engineer',
+          imageUrl: 'https://tse2.mm.bing.net/th/id/OIP.JXkxDAP3tPONGLqFZgWTiQHaJT?r=0&cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3',
+          description: 'Fazlur Khan revolutionized skyscraper design with tubular structural systems and designed the Willis Tower in Chicago.'
+        },
+        {
+          title: 'Eladio Dieste',
+          subtitle: 'Architectural Engineer',
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/61/Eladio_dieste.jpg',
+          description: 'Eladio Dieste was a Uruguayan engineer known for his innovative use of brick and thin-shell structures in modern architecture.'
+        }
+      ];
+
+      const scroller = document.getElementById('itemScroller');
+      const visibleCards = 3;
+
+      function createCard(item) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${item.imageUrl}" alt="${item.title}" />
+          <div class="card-content">
+            <h3>${item.title}</h3>
+            <p>${item.subtitle}</p>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          document.getElementById('modalImage').src = item.imageUrl;
+          document.getElementById('modalTitle').textContent = item.title;
+          document.getElementById('modalSubtitle').textContent = item.subtitle;
+          document.getElementById('modalDescription').textContent = item.description;
+
+          const modal = new bootstrap.Modal(document.getElementById('itemModal'));
+          modal.show();
+        });
+
+        return card;
+      }
+
+      function setupCarousel() {
+        const fragment = document.createDocumentFragment();
+
+        for (let i = itemData.length - visibleCards; i < itemData.length; i++) {
+          fragment.appendChild(createCard(itemData[i]));
+        }
+
+        itemData.forEach(item => {
+          fragment.appendChild(createCard(item));
+        });
+
+        for (let i = 0; i < visibleCards; i++) {
+          fragment.appendChild(createCard(itemData[i]));
+        }
+
+        scroller.appendChild(fragment);
+
+        const card = scroller.querySelector('.card');
+        const cardWidth = card.offsetWidth + parseFloat(getComputedStyle(card).marginRight);
+        scroller.scrollLeft = cardWidth * visibleCards;
+      }
+
+      const nextBtn = document.getElementById('scrollNext');
+      const prevBtn = document.getElementById('scrollPrev');
+
+      function getCardWidth() {
+        const card = scroller.querySelector('.card');
+        const style = getComputedStyle(card);
+        return card.offsetWidth + parseFloat(style.marginRight);
+      }
+
+      function scrollNext() {
+        scroller.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+      }
+
+      function scrollPrev() {
+        scroller.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+      }
+
+      function checkLoop() {
+        const totalCards = scroller.children.length;
+        const cardWidth = getCardWidth();
+        const maxScroll = cardWidth * (totalCards - visibleCards);
+
+        if (scroller.scrollLeft >= maxScroll - cardWidth) {
+          scroller.scrollTo({ left: cardWidth * visibleCards, behavior: 'auto' });
+        } else if (scroller.scrollLeft <= cardWidth / 2) {
+          scroller.scrollTo({ left: cardWidth * itemData.length, behavior: 'auto' });
+        }
+      }
+
+      nextBtn.addEventListener('click', scrollNext);
+      prevBtn.addEventListener('click', scrollPrev);
+      scroller.addEventListener('scroll', checkLoop);
+
+      setupCarousel();
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    window.addEventListener('scroll', function() {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (pageYOffset >= (sectionTop - 100)) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+});
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
